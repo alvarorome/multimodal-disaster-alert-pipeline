@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" role="img" aria-labelledby="title desc">
+  <title id="title">Multimodal Disaster Alert Pipeline — System Architecture</title>
+  <desc id="desc">A tweet and optional image are combined. BLIP generates an image caption, which is added to the tweet. The enriched text is processed by a custom CharCNN BiLSTM named entity recognizer and a DistilBERT damage severity classifier. Their outputs are combined into a generated disaster alert.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8faff"/>
+      <stop offset="1" stop-color="#eaf1fa"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#1d3554" flood-opacity=".13"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#526b8b"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Arial, Helvetica, sans-serif; fill: #172b4d; }
+      .subtitle { font: 19px Arial, Helvetica, sans-serif; fill: #52647d; }
+      .node-title { font: 700 27px Arial, Helvetica, sans-serif; fill: #172b4d; }
+      .node-copy { font: 19px Arial, Helvetica, sans-serif; fill: #52647d; }
+      .node-small { font: 17px Arial, Helvetica, sans-serif; fill: #61738d; }
+      .footnote { font: 16px Arial, Helvetica, sans-serif; fill: #61738d; }
+      .node { stroke-width: 2.5; rx: 19; filter: url(#shadow); }
+      .input { fill: #edf4ff; stroke: #8fb4e8; }
+      .caption { fill: #f2efff; stroke: #afa0e8; }
+      .enrichment { fill: #eaf2ff; stroke: #8fb4e8; }
+      .ner { fill: #e9f7f1; stroke: #86c7ac; }
+      .damage { fill: #fff5e5; stroke: #e5bd72; }
+      .alert { fill: #f2efff; stroke: #afa0e8; }
+      .connector { fill: none; stroke: #526b8b; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="820" rx="26" fill="url(#bg)"/>
+  <text x="60" y="66" class="title">System architecture</text>
+  <text x="60" y="103" class="subtitle">Tweet and image signals are combined for crisis-entity extraction and damage assessment.</text>
+
+  <!-- Input nodes -->
+  <rect x="60" y="190" width="230" height="120" class="node input"/>
+  <text x="175" y="239" text-anchor="middle" class="node-title">Social post</text>
+  <text x="175" y="276" text-anchor="middle" class="node-copy">Tweet text</text>
+
+  <rect x="60" y="500" width="230" height="120" class="node input"/>
+  <text x="175" y="549" text-anchor="middle" class="node-title">Image</text>
+  <text x="175" y="586" text-anchor="middle" class="node-copy">Optional visual input</text>
+
+  <!-- Image captioning -->
+  <rect x="370" y="500" width="280" height="120" class="node caption"/>
+  <text x="510" y="549" text-anchor="middle" class="node-title">BLIP captioning</text>
+  <text x="510" y="586" text-anchor="middle" class="node-copy">Salesforce BLIP base</text>
+
+  <!-- Shared text representation -->
+  <rect x="720" y="345" width="280" height="150" class="node enrichment"/>
+  <text x="860" y="397" text-anchor="middle" class="node-title">Text enrichment</text>
+  <text x="860" y="435" text-anchor="middle" class="node-copy">Tweet + filtered caption</text>
+  <text x="860" y="468" text-anchor="middle" class="node-small">Shared input representation</text>
+
+  <!-- Parallel model branches -->
+  <rect x="1100" y="190" width="290" height="150" class="node ner"/>
+  <text x="1245" y="239" text-anchor="middle" class="node-title">Custom NER</text>
+  <text x="1245" y="278" text-anchor="middle" class="node-copy">Word embeddings + char CNN</text>
+  <text x="1245" y="310" text-anchor="middle" class="node-copy">Two-layer BiLSTM · BIO tags</text>
+
+  <rect x="1100" y="465" width="290" height="150" class="node damage"/>
+  <text x="1245" y="514" text-anchor="middle" class="node-title">Damage classifier</text>
+  <text x="1245" y="553" text-anchor="middle" class="node-copy">DistilBERT-base-uncased</text>
+  <text x="1245" y="585" text-anchor="middle" class="node-copy">3 severity classes</text>
+
+  <!-- Alert output -->
+  <rect x="690" y="680" width="360" height="100" class="node alert"/>
+  <text x="870" y="723" text-anchor="middle" class="node-title">Alert generation</text>
+  <text x="870" y="756" text-anchor="middle" class="node-copy">Entities + severity + source context</text>
+
+  <!-- Connectors, drawn after nodes so arrowheads remain visible -->
+  <path d="M290 250 H535 V400 H720" class="connector"/>
+  <path d="M290 560 H370" class="connector"/>
+  <path d="M650 560 H685 V455 H720" class="connector"/>
+  <path d="M1000 390 H1045 V265 H1100" class="connector"/>
+  <path d="M1000 450 H1045 V540 H1100" class="connector"/>
+  <path d="M1245 340 H1360 V700 H1050" class="connector"/>
+  <path d="M1245 615 H1300 V760 H1050" class="connector"/>
+
+  <text x="60" y="785" class="footnote">Academic prototype · Not validated for operational emergency response</text>
+</svg>
