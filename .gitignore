@@ -1,0 +1,31 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments and local configuration
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+
+# Downloaded CrisisMMD resources and generated caption cache
+images/**
+!images/README.md
+data/SA_data/*.csv
+data/SA_data/caption_cache.json
+
+# Locally trained damage-classification checkpoints
+models/sa_transformer/
+models/sa_bertweet/
+models/sa_transformer_v2/
+models/sa/
+
+# Training logs and local experiment outputs
+outputs/
+*.log
